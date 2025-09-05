@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Volume Controll</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        width: 300px;
+        padding: 10px;
+        overflow-x: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+      }
+
+      h2 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .aba-container {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 5px;
+        border-radius: 6px;
+        background-color: var(--container-bg);
+      }
+
+      .aba-title {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      input[type="range"] {
+        width: 200px;
+        accent-color: #921eff;
+        border-radius: 0;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #1c1c1c;
+          --text-color: #eee;
+          --container-bg: #2c2c2c;
+        }
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg-color: #f9f9f9;
+          --text-color: #111;
+          --container-bg: #fff;
+        }
+      }
+
+      #subtitle {
+        font-size: 12px;
+        color: var(--text-color);
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2 id="title">Open tabs</h2>
+    <div id="abas"></div>
+    <div id="subtitle">Video/Audio volume controller per tab</div>
+    <script src="audio-controller.js"></script>
+  </body>
+</html>

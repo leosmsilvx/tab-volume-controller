@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Audio Controller",
+  "version": "1.0",
+  "description": "Adjust the volume of audio and video elements in each tab.",
+  "permissions": ["tabs", "scripting", "storage"],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "./icon.png",
+      "32": "./icon.png",
+      "48": "./icon.png",
+      "128": "./icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
